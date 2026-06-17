@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "boltzmann-associative-memory"
+version = "0.1.0"
+description = "An energy-based associative-memory showcase for the confidence-gate gate: a from-scratch modern-Hopfield store that realizes the Boltzmann/energy theory the gate is the confidence signal of, and maps the capacity/interference phase boundary the flag detects."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Derek Wingard", email = "derekwingard@gmail.com" }]
+keywords = [
+    "associative-memory",
+    "hopfield",
+    "energy-based-model",
+    "boltzmann",
+    "softmax",
+    "retrieval",
+    "agent-memory",
+    "confidence-gate",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "confidence-gate @ git+https://github.com/DOWingard/confidence-gate",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+experiments = ["matplotlib>=3.5"]
+test = ["pytest>=7", "hypothesis>=6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["bam", "experiments"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
