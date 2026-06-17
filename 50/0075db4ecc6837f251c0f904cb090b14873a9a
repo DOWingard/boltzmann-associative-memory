@@ -1,0 +1,25 @@
+bam/energy_core.py
+  s_a2c0bfb2f345c1::t_ccc6a6a4a585e7 50
+  s_a2c0bfb2f345c1::t_d4409d91cd69b6 1-49,51-63
+tests/test_energy_core.py
+  s_a2c0bfb2f345c1::t_79e28173ef4242 1-58
+bam/__init__.py
+  s_a2c0bfb2f345c1::t_df8e65348086c5 3-5,9-17
+  s_a2c0bfb2f345c1::t_33c5bf72a14d20 6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "500075db4ecc6837f251c0f904cb090b14873a9a",
+  "prompts": {},
+  "sessions": {
+    "s_a2c0bfb2f345c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c11c844-baf4-430e-b07f-2ae7eb7b97e9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Derek Wingard <derekwingard@gmail.com>"
+    }
+  }
+}
