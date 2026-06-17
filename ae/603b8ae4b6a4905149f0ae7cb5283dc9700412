@@ -1,0 +1,25 @@
+tests/test_memory.py
+  s_a2c0bfb2f345c1::t_6ea209f8ca36f6 1-108
+bam/memory.py
+  s_a2c0bfb2f345c1::t_fcec1d63c79667 110-113
+  s_a2c0bfb2f345c1::t_79812c7d59b0e8 115
+  s_a2c0bfb2f345c1::t_433b9990740027 1-109,114,116-131
+bam/__init__.py
+  s_a2c0bfb2f345c1::t_c2f001ff742a77 6-7,11,18-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "ae603b8ae4b6a4905149f0ae7cb5283dc9700412",
+  "prompts": {},
+  "sessions": {
+    "s_a2c0bfb2f345c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c11c844-baf4-430e-b07f-2ae7eb7b97e9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Derek Wingard <derekwingard@gmail.com>"
+    }
+  }
+}
