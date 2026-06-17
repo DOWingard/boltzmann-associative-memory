@@ -135,6 +135,9 @@ print(round(energy, 3), round(readout @ xi / np.linalg.norm(readout), 3))   # 0.
 For a well-separated set, one step already lands on the stored pattern (cosine `1.0`) — exact
 recall; in the multiplicity regime the readout is the metastable blend instead.
 
+For a fuller narrated walkthrough of this scenario — store, crisp recall, the flagged
+near-duplicate cluster, and completion — run `python examples/agent_memory.py`.
+
 ## The experiments — E1–E3
 
 Reproduce all three from a single command (writes `assets/e1.png`..`e3.png`):
