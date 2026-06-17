@@ -1,0 +1,19 @@
+README.md
+  s_a2c0bfb2f345c1::t_f75a39487c424a 3-7,9-216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "07ebc238618c7020ccf02c427e75e3780aa6ae79",
+  "prompts": {},
+  "sessions": {
+    "s_a2c0bfb2f345c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c11c844-baf4-430e-b07f-2ae7eb7b97e9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Derek Wingard <derekwingard@gmail.com>"
+    }
+  }
+}
