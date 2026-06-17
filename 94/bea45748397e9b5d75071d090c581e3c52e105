@@ -1,0 +1,21 @@
+examples/agent_memory.py
+  s_a2c0bfb2f345c1::t_9eefa47c545899 1-91
+README.md
+  s_a2c0bfb2f345c1::t_1b079466f8ee6e 138-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "94bea45748397e9b5d75071d090c581e3c52e105",
+  "prompts": {},
+  "sessions": {
+    "s_a2c0bfb2f345c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c11c844-baf4-430e-b07f-2ae7eb7b97e9",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Derek Wingard <derekwingard@gmail.com>"
+    }
+  }
+}
