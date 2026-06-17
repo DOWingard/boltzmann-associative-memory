@@ -1,4 +1,4 @@
-"""Seeded synthetic patterns shared by E1-E3 and the S3 contract.
+"""Seeded synthetic patterns shared by the E1-E3 experiments and their tests.
 
 Two constructions, both reproducible from a seed and depending only on numpy + the gate:
 
@@ -12,7 +12,7 @@ Two constructions, both reproducible from a seed and depending only on numpy + t
   read across more near-equal candidates, so its entropy rises and top1 falls.
 
 ``ambiguous_rate`` averages the gate's flag over many seeded multiplicity queries — the
-statistic E3 maps and S3 pins down.
+statistic E3 maps.
 """
 
 from __future__ import annotations

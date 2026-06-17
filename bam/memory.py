@@ -4,14 +4,14 @@ Holds l2-normalized pattern vectors plus their payloads and, on every read, call
 confidence gate unchanged to get the trust flag. Three boundaries are deliberate:
 
 * it does **not** fork the gate's logic — it passes the scores straight through to
-  ``retrieval_confidence`` (S4);
-* it does **not** restate the energy formula — it delegates to ``energy_core`` (one
-  definition of the energy, decision 0.3);
+  ``retrieval_confidence``;
+* it does **not** restate the energy formula — it delegates to ``energy_core``, so the
+  energy has a single definition;
 * boundary errors are raised **here**, at BAM's API, before the gate is ever called, so a
-  BAM caller never sees a gate-internal message (decision 0.6 / S5).
+  BAM caller never sees a gate-internal message.
 
-Defaults for ``beta`` and the thresholds are imported from ``confidence_gate`` — the single
-source of truth E4 calibrated — never copied, so there is no calibration drift.
+Defaults for ``beta`` and the thresholds are imported from ``confidence_gate`` — its
+published, calibrated values — never copied, so there is no calibration drift.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ class BoltzmannMemory:
     """An in-memory modern-Hopfield store over injected embedding vectors.
 
     ``beta`` is fixed at construction (the energy model's inverse temperature); the thresholds
-    parameterize the gate's ambiguity flag. All three default to the E4-calibrated values
+    parameterize the gate's ambiguity flag. All three default to the gate's published values,
     imported from ``confidence_gate``.
     """
 
@@ -120,8 +120,8 @@ class BoltzmannMemory:
         return RetrievalResult(items=items, confidence=conf, energy=energy)
 
     def energy(self, query: np.ndarray) -> float:
-        """Return ``E(xi)`` for ``query`` against the stored patterns (decision 0.3: delegated
-        to ``energy_core``, the single definition of the energy)."""
+        """Return ``E(xi)`` for ``query`` against the stored patterns, delegated to
+        ``energy_core`` — the single definition of the energy."""
         xi = self._as_unit_vector(query)
         if len(self) == 0:
             raise ValueError(

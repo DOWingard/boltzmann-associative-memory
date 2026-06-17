@@ -4,8 +4,8 @@ S2  Exact recall: with well-separated patterns at high beta, querying a stored p
     returns it first, with top1 ~ 1, low norm_entropy, and ambiguous=False.
 S4  No fork: read(q).confidence is exactly what confidence_gate.retrieval_confidence returns
     for the same scores at the store's own beta/tau — the store passes through, never reforks.
-S5  Boundary contracts (review decision 0.6): empty-store read/energy raise a BAM-level
-    ValueError whose message is BAM's (no gate-internal leak); a wrong-length vector raises;
+S5  Boundary contracts: empty-store read/energy raise a BAM-level ValueError whose message
+    is BAM's (no gate-internal leak); a wrong-length vector raises;
     a zero vector under normalize raises; k > N is clamped, not an error.
 """
 
