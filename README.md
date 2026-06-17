@@ -75,36 +75,65 @@ The core store needs only `numpy` and `confidence-gate`; the `[experiments]` ext
 
 `BoltzmannMemory` is an in-memory store over embedding vectors you supply (the embedding
 backend is injected, never hard-coupled). On every read it calls the gate unchanged and
-returns its verdict alongside the energy of the read.
+returns its verdict alongside the energy of the read. This example is self-contained — it
+builds the vectors with numpy so it runs as-is; in practice they come from your embedding
+model (`sentence-transformers`, an API, …).
 
 ```python
 import numpy as np
 from bam import BoltzmannMemory
 
-mem = BoltzmannMemory(dim=64)                 # beta=8, tau=0.5 imported from confidence-gate
-mem.write(embed("the deploy key rotated on Tuesday"), {"id": "note-1"})
-mem.write(embed("the API key rotated on Tuesday"),    {"id": "note-2"})
+# A and B are near-duplicate memories; C is well separated.
+rng = np.random.default_rng(0)
+shared = rng.normal(size=64)
+A = shared + 0.05 * rng.normal(size=64)   # "the deploy key rotated on Tuesday"
+B = shared + 0.05 * rng.normal(size=64)   # "the API key rotated on Tuesday" (near-duplicate)
+C = rng.normal(size=64)                    # "the database was migrated in March" (unrelated)
 
-res = mem.read(embed("which key rotated Tuesday?"), k=3)
-res.items              # top-k payloads, ordered by Boltzmann weight (descending)
-res.confidence         # the gate's verdict: .p, .top1, .norm_entropy, .ambiguous
-res.energy             # E(ξ) — the modern-Hopfield energy of the read
+mem = BoltzmannMemory(dim=64)              # beta=8, tau=0.5 imported from confidence-gate
+mem.write(A, {"id": "deploy-key"})
+mem.write(B, {"id": "api-key"})
+mem.write(C, {"id": "db-migration"})
 
-if res.confidence.ambiguous:
+# A query near the A/B midpoint blends two memories — the gate flags it.
+blend = mem.read((A + B) / 2, k=3)
+print(blend.confidence.ambiguous, round(blend.confidence.top1, 2))   # True 0.5
+
+# A query near a well-separated memory is a crisp single-memory recall.
+crisp = mem.read(C + 0.05 * rng.normal(size=64), k=3)
+print(crisp.confidence.ambiguous, crisp.items[0])                    # False {'id': 'db-migration'}
+```
+
+Each `read` returns a `RetrievalResult` with `.items` (top-k payloads, ranked by Boltzmann
+weight), `.confidence` (the gate's verdict — `.p`, `.top1`, `.norm_entropy`, `.ambiguous`),
+and `.energy` (`E(ξ)`, the modern-Hopfield energy of the read). Act on the flag:
+
+```python
+if blend.confidence.ambiguous:
     ...  # the read blends several memories — refuse, ask, or retrieve more context;
          # don't confabulate over a memory that doesn't exist
 ```
 
 The blended readout vector `X·p` is not part of the result — agents act on the payloads and
-the flag, not on a vector that matches no stored fact. When you want it (for the energy theory
-or to visualize a metastable mixture), the energy core exposes it directly:
+the flag, not on a vector that matches no stored fact. When you want it (for the energy theory,
+or to complete a noisy query to its attractor), the energy core exposes it directly. It works
+on a `d×N` matrix whose columns are the ℓ2-normalized patterns:
 
 ```python
+import numpy as np
 from bam import hopfield_energy, hopfield_update
 
-readout = hopfield_update(xi, X, beta=8.0)    # X·softmax(β·Xᵀξ), the energy-minimizing blend
-E       = hopfield_energy(xi, X, beta=8.0)     # X is d×N (columns are stored patterns)
+patterns = np.random.default_rng(0).normal(size=(3, 64))
+X = (patterns / np.linalg.norm(patterns, axis=1, keepdims=True)).T   # d×N, unit columns
+xi = X[:, 2].copy()                                                  # query = stored pattern 2
+
+readout = hopfield_update(xi, X, beta=8.0)    # X·softmax(β·Xᵀξ), the energy-minimizing step
+energy  = hopfield_energy(xi, X, beta=8.0)    # E(ξ)
+print(round(energy, 3), round(readout @ xi / np.linalg.norm(readout), 3))   # 0.137 1.0
 ```
+
+For a well-separated set, one step already lands on the stored pattern (cosine `1.0`) — exact
+recall; in the multiplicity regime the readout is the metastable blend instead.
 
 ## The experiments — E1–E3
 
